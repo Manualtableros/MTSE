@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Solo la cuenta con ESTE UID es administrador (cópialo de Authentication → Usuarios).
+    function esAdmin() {
+      return request.auth != null && request.auth.uid == 'PEGA_AQUI_EL_UID_DEL_ADMIN';
+    }
+
+    match /notas/{notaId} {
+      allow read: if true;                                         // todos pueden leer, sin login
+
+      allow create, update: if esAdmin()                           // solo el admin escribe
+        && request.resource.data.keys().hasOnly(['modId', 'titulo', 'texto', 'creado', 'editado'])
+        && request.resource.data.modId is string
+        && request.resource.data.titulo is string && request.resource.data.titulo.size() > 0 && request.resource.data.titulo.size() <= 200
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 20000;
+
+      allow delete: if esAdmin();                                  // solo el admin borra
+    }
+
+    // Todo lo demás queda bloqueado.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Manual de Ingeniería EPLAN Electric P8 — SYCSA",
+  "short_name": "Manual EPLAN",
+  "description": "Manual técnico EPLAN Electric P8 de SYCSA, disponible sin conexión.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
